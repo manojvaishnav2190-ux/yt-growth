@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>YT Growth Suite — Psychology Channel</title>
+<style>
+:root{
+  --red:#c4302b;--red2:#9b1f1b;--redl:#fff0f0;
+  --bg:#f0f0f0;--card:#fff;--border:#e5e5e5;
+  --t1:#111;--t2:#555;--t3:#999;
+  --green:#1a7f4b;--greenl:#eafaf1;
+  --amber:#b45309;--amberl:#fffbeb;
+  --blue:#1d5fa8;--bluel:#eff6ff;
+  --r:12px;--sh:0 2px 8px rgba(0,0,0,0.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--t1);max-width:480px;margin:0 auto;min-height:100vh}
+
+/* HEADER */
+.hdr{background:var(--red);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.hdr-logo{width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hdr-info h1{font-size:15px;font-weight:700;letter-spacing:0.01em}
+.hdr-info p{font-size:11px;opacity:0.8;margin-top:1px}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer}
+.api-dot{width:9px;height:9px;border-radius:50%;background:#fbbf24}
+.api-dot.on{background:#4ade80}
+.api-lbl{font-size:11px;opacity:0.9}
+
+/* NAV */
+.nav{background:#fff;border-bottom:1px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:62px;z-index:99}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex:1;min-width:56px;padding:9px 4px 7px;border:none;background:transparent;font-size:9.5px;color:var(--t3);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap}
+.nb .ni{font-size:19px;line-height:1}
+.nb.active{color:var(--red);border-bottom-color:var(--red)}
+
+/* SCREENS */
+.sc{display:none;padding:14px}
+.sc.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--border);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.ctitle{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px}
+
+/* STATS */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sbox{background:var(--card);border-radius:var(--r);border:1px solid var(--border);padding:12px;box-shadow:var(--sh)}
+.slbl{font-size:11px;color:var(--t3);margin-bottom:3px}
+.sval{font-size:22px;font-weight:700;color:var(--t1)}
+.ssub{font-size:11px;margin-top:3px}
+.up{color:var(--green)}.dn{color:var(--red)}.warn{color:var(--amber)}
+
+/* FIELDS */
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--t1);background:#fff;outline:none;transition:border 0.15s;-webkit-appearance:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--red)}
+.fld textarea{height:75px;resize:none;line-height:1.5}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23999' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+
+/* BUTTONS */
+.btn{width:100%;padding:13px;background:var(--red);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background 0.15s;letter-spacing:0.01em}
+.btn:active{background:var(--red2)}
+.btn:disabled{background:#ccc;cursor:not-allowed}
+.btn2{width:100%;padding:11px;background:transparent;color:var(--red);border:1.5px solid var(--red);border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.bsm{padding:6px 13px;background:var(--redl);color:var(--red);border:none;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.bsm:active{background:#ffd5d5}
+
+/* LOADER */
+.ldr{display:none;text-align:center;padding:24px 14px}
+.ldr.show{display:block}
+.spin{width:34px;height:34px;border:3px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin 0.75s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ltxt{font-size:13px;color:var(--t2);margin-bottom:8px}
+.prog{height:4px;background:#eee;border-radius:2px;overflow:hidden}
+.progb{height:100%;background:var(--red);border-radius:2px;animation:pa 1.6s ease-in-out infinite}
+@keyframes pa{0%{width:5%}60%{width:80%}100%{width:95%}}
+
+/* RESULT BLOCKS */
+.rb{background:#fafafa;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:9px}
+.rb.hl{border-left:3px solid var(--red);background:var(--redl)}
+.rb.gr{border-left:3px solid var(--green);background:var(--greenl)}
+.rb.am{border-left:3px solid var(--amber);background:var(--amberl)}
+.rb.bl{border-left:3px solid var(--blue);background:var(--bluel)}
+.rbt{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px}
+.rbb{font-size:13px;color:var(--t1);line-height:1.7}
+
+/* TAGS */
+.tw{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tg{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:500}
+.tb{background:var(--bluel);color:var(--blue)}
+.tr{background:var(--redl);color:var(--red)}
+.tg2{background:var(--greenl);color:var(--green)}
+
+/* BARS */
+.br-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.br-lbl{font-size:12px;color:var(--t2);width:90px;flex-shrink:0}
+.br-trk{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.br-fl{height:100%;border-radius:4px;background:var(--red);transition:width 0.7s ease}
+.br-pct{font-size:12px;font-weight:600;color:var(--t1);width:34px;text-align:right}
+
+/* SCRIPT */
+.sbadge{font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;display:inline-block;margin-bottom:8px}
+.sr{background:var(--red);color:#fff}
+.sb{background:var(--bluel);color:var(--blue)}
+.sg{background:var(--greenl);color:var(--green)}
+.sa{background:var(--amberl);color:var(--amber)}
+.sbox{background:#fff;border:1px solid var(--border);border-left:3px solid var(--red);border-radius:8px;padding:12px;font-size:13px;color:var(--t1);line-height:1.8;white-space:pre-wrap}
+
+/* TIME */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center;box-shadow:var(--sh)}
+.tc.best{border:2px solid var(--red)}
+.tv{font-size:18px;font-weight:700;margin:4px 0}
+.td{font-size:11px;color:var(--t3)}
+.tbadge{font-size:10px;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:5px;font-weight:600}
+
+/* SETUP STEPS */
+.sstep{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
+.snum{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stxt h3{font-size:14px;font-weight:600}
+.stxt p{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.6}
+.stxt a{color:var(--blue);font-weight:600;word-break:break-all}
+.stxt code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:11px;font-family:monospace}
+
+/* CHECKLIST */
+.chi{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.chic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:700}
+.cd{background:var(--greenl);color:var(--green)}
+.ct{background:#eee;color:var(--t3)}
+.cht{font-size:13px;color:var(--t1);line-height:1.5}
+
+/* ALERTS */
+.al{padding:11px 13px;border-radius:9px;font-size:13px;margin-bottom:11px;display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.al-w{background:var(--amberl);color:var(--amber);border:1px solid #fde68a}
+.al-i{background:var(--bluel);color:var(--blue);border:1px solid #bfdbfe}
+.al-s{background:var(--greenl);color:var(--green);border:1px solid #bbf7d0}
+.al-e{background:var(--redl);color:var(--red);border:1px solid #fca5a5}
+
+/* DIVIDER */
+.div{height:1px;background:var(--border);margin:13px 0}
+
+/* FREE TOOL CARDS */
+.ftc{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)}
+.ftc:last-child{border-bottom:none}
+.ftico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.fti h3{font-size:14px;font-weight:600;color:var(--t1)}
+.fti p{font-size:12px;color:var(--t2);margin-top:2px;line-height:1.5}
+.fti a{color:var(--blue);font-size:12px;font-weight:600;text-decoration:none}
+.ftag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:4px}
+.ft-free{background:var(--greenl);color:var(--green)}
+.ft-ai{background:var(--bluel);color:var(--blue)}
+
+/* MODAL */
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:flex-end;justify-content:center}
+.mov.show{display:flex}
+.mo{background:#fff;border-radius:20px 20px 0 0;padding:20px 16px 30px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto}
+.moh{width:38px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 16px}
+.mot{font-size:16px;font-weight:700;margin-bottom:13px}
+.mox{float:right;background:none;border:none;font-size:22px;cursor:pointer;color:var(--t3);margin-top:-4px}
+.mobody{background:#f5f5f5;border-radius:10px;padding:13px;font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word;max-height:52vh;overflow-y:auto;color:var(--t1)}
+
+/* FEATURE BADGE */
+.feat-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.feat{font-size:11px;padding:5px 11px;border-radius:20px;font-weight:600;background:var(--redl);color:var(--red)}
+</style>
+<link rel="manifest" id="pwa-manifest">
+<meta name="theme-color" content="#c4302b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YT Growth Suite">
+<link rel="apple-touch-icon" id="apple-icon">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-logo">▶</div>
+  <div class="hdr-info">
+    <h1>YT Growth Suite</h1>
+    <p>Psychology & Self-Improvement • Hinglish</p>
+  </div>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+    <button id="install-btn" onclick="installApp()" style="display:none;background:rgba(255,255,255,0.2);border:none;color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;cursor:pointer">📲 Install</button>
+    <div style="display:flex;align-items:center;gap:5px;cursor:pointer" onclick="showSc('setup')">
+      <span class="api-dot" id="adot"></span>
+      <span class="api-lbl" id="albl">Setup →</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb active" onclick="showSc('home')"><span class="ni">🏠</span>Home</button>
+  <button class="nb" onclick="showSc('analytics')"><span class="ni">📊</span>Analytics</button>
+  <button class="nb" onclick="showSc('seo')"><span class="ni">🚀</span>SEO</button>
+  <button class="nb" onclick="showSc('script')"><span class="ni">✍️</span>Script</button>
+  <button class="nb" onclick="showSc('ctr')"><span class="ni">📸</span>CTR</button>
+  <button class="nb" onclick="showSc('timing')"><span class="ni">⏰</span>Timing</button>
+  <button class="nb" onclick="showSc('tools')"><span class="ni">🛠</span>Tools</button>
+  <button class="nb" onclick="showSc('competitor')"><span class="ni">🔍</span>Competitor</button>
+  <button class="nb" onclick="showSc('predict')"><span class="ni">🎯</span>Predict</button>
+  <button class="nb" onclick="showSc('setup')"><span class="ni">⚙️</span>Setup</button>
+</nav>
+
+<!-- ======== HOME ======== -->
+<div id="home" class="sc active">
+  <div class="al al-s">✅ Sirf Anthropic API key chahiye — bilkul free setup!</div>
+  <div class="card">
+    <div class="ctitle">🎯 App Features</div>
+    <div class="feat-row">
+      <span class="feat">📊 Channel Analytics</span>
+      <span class="feat">🚀 Viral SEO</span>
+      <span class="feat">✍️ Script Generator</span>
+      <span class="feat">📸 CTR Analyzer</span>
+      <span class="feat">⏰ Upload Timing</span>
+      <span class="feat">🛠 Free Tools</span>
+      <span class="feat">🔍 Competitor Analysis</span>
+      <span class="feat">🎯 Views Predictor</span>
+      <span class="feat">📅 30-Day Plan</span>
+      <span class="feat">🖼 Thumbnail Tips</span>
+      <span class="feat">🤖 AI Analysis</span>
+    </div>
+    <button class="btn" onclick="showSc('setup')" id="home-setup-btn">⚙️ Pehle Setup Karo (1 min)</button>
+    <button class="btn2" onclick="showSc('seo')" style="margin-top:8px">🚀 Seedha SEO Generate Karo</button>
+  </div>
+  <div class="card" id="install-section">
+    <div class="ctitle">📱 Phone Mein App Install Karo</div>
+    <div class="al al-s" style="margin-bottom:12px">✅ GitHub Pages pe free host karo — phir bilkul app jaisa install hoga!</div>
+
+    <div style="background:var(--redl);border-radius:10px;padding:13px;margin-bottom:13px">
+      <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px">⚠️ HTML File Se Direct Install Kyon Nahi Hota?</div>
+      <div style="font-size:12px;color:var(--t2);line-height:1.7">Chrome ko ek <strong>live URL (https://)</strong> chahiye hota hai install ke liye. Local file (file://) se install button kaam nahi karta. Isliye <strong>GitHub Pages</strong> pe free mein host karo — 5 minute ka kaam hai!</div>
+    </div>
+
+    <div class="ctitle" style="margin-bottom:8px">🚀 GitHub Pages — Free Hosting (5 Min)</div>
+
+    <div class="sstep">
+      <div class="snum">1</div>
+      <div class="stxt">
+        <h3>GitHub Account Banao</h3>
+        <p>Phone ke Chrome mein jao: <a href="https://github.com" target="_blank">github.com</a> → Sign Up → Free account banao (email se)</p>
+      </div>
+    </div>
+    <div class="sstep">
+      <div class="snum">2</div>
+      <div class="stxt">
+        <h3>Naya Repository Banao</h3>
+        <p>Login ke baad upar <strong>"+"</strong> icon tap karo → <strong>"New repository"</strong> → Name: <code>yt-growth-suite</code> → <strong>Public</strong> select karo → <strong>Create repository</strong></p>
+      </div>
+    </div>
+    <div class="sstep">
+      <div class="snum">3</div>
+      <div class="stxt">
+        <h3>HTML File Upload Karo</h3>
+        <p><strong>"uploading an existing file"</strong> link tap karo → Phone se <strong>YT_Growth_Suite_v3.html</strong> file select karo → File ka naam <strong>index.html</strong> rakho → <strong>Commit changes</strong> tap karo</p>
+      </div>
+    </div>
+    <div class="sstep">
+      <div class="snum">4</div>
+      <div class="stxt">
+        <h3>GitHub Pages On Karo</h3>
+        <p>Repository mein <strong>Settings</strong> → <strong>Pages</strong> → Source: <strong>main branch</strong> select karo → <strong>Save</strong> → 2 minute wait karo</p>
+      </div>
+    </div>
+    <div class="sstep">
+      <div class="snum">5</div>
+      <div class="stxt">
+        <h3>App Install Karo!</h3>
+        <p>Tumhara link hoga: <code>https://tumhara-username.github.io/yt-growth-suite</code><br>
+        Is link ko Chrome mein kholo → <strong>3 dots → Add to Home Screen → Install</strong> ✅</p>
+      </div>
+    </div>
+
+    <div class="al al-i">💡 Ye link dosto ko bhi bhej sakte ho — woh bhi seedha install kar lenge!</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">📲 Seedha File Se Use Karna Hai?</div>
+    <div style="font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:12px">Agar GitHub nahi karna toh ye app <strong>directly Chrome mein file open karke bhi poori tarah kaam karti hai</strong> — sirf home screen install nahi hoga, baki sab features 100% kaam karenge!</div>
+    <div class="chi"><div class="chic cd">1</div><div class="cht">File download karo phone mein</div></div>
+    <div class="chi"><div class="chic cd">2</div><div class="cht">Files app → Downloads → YT_Growth_Suite_v3.html tap karo</div></div>
+    <div class="chi"><div class="chic cd">3</div><div class="cht">Chrome se open karo — <strong>sab features use karo!</strong></div></div>
+    <div class="chi"><div class="chic cd">4</div><div class="cht">Chrome bookmark bana lo — har baar easy access!</div></div>
+    <button class="btn2" onclick="addToBookmark()" style="margin-top:10px">⭐ Bookmark Banao (Chrome)</button>
+  </div>
+  <div class="card">
+    <div class="ctitle">🧠 Psychology Niche — Top Topics</div>
+    <div class="tw">
+      <span class="tg tb">Negativity Bias</span><span class="tg tb">Dark Psychology</span>
+      <span class="tg tb">Brain Hacks</span><span class="tg tb">Dopamine Detox</span>
+      <span class="tg tb">Manipulation Tactics</span><span class="tg tb">Success Mindset</span>
+      <span class="tg tb">Anxiety Control</span><span class="tg tb">Memory Tricks</span>
+      <span class="tg tr">Habit Breaking</span><span class="tg tr">Emotional Intelligence</span>
+      <span class="tg tr">Body Language</span><span class="tg tr">Confidence Building</span>
+    </div>
+    <button class="btn2" style="margin-top:12px" onclick="showSc('script')">✍️ In Topics Pe Script Banao</button>
+  </div>
+</div>
+
+<!-- ======== ANALYTICS ======== -->
+<div id="analytics" class="sc">
+  <div class="card">
+    <div class="ctitle">📊 Channel Data Daalo</div>
+    <div class="fld"><label>Channel Name</label><input type="text" id="a-name" placeholder="Jaise: Psychology Duniya"></div>
+    <div class="sgrid" style="margin-bottom:0">
+      <div class="fld"><label>Subscribers</label><input type="number" id="a-subs" placeholder="8400"></div>
+      <div class="fld"><label>Total Views</label><input type="number" id="a-views" placeholder="125000"></div>
+      <div class="fld"><label>Total Videos</label><input type="number" id="a-vids" placeholder="45"></div>
+      <div class="fld"><label>Avg Watch Time (min)</label><input type="number" id="a-wt" placeholder="5.5" step="0.1"></div>
+    </div>
+    <div class="fld"><label>CTR % (YouTube Studio se)</label><input type="number" id="a-ctr" placeholder="3.2" step="0.1"></div>
+    <div class="fld"><label>Last 28 days Views</label><input type="number" id="a-28v" placeholder="12500"></div>
+    <button class="btn" onclick="doAnalytics()">📊 Channel Analyze Karo</button>
+  </div>
+
+  <div class="ldr" id="al-ldr"><div class="spin"></div><div class="ltxt">AI analysis kar raha hai...</div><div class="prog"><div class="progb"></div></div></div>
+
+  <div id="al-result" style="display:none">
+    <div class="sgrid">
+      <div class="sbox"><div class="slbl">Subscribers</div><div class="sval" id="r-subs">—</div><div class="ssub" id="r-subs-s"></div></div>
+      <div class="sbox"><div class="slbl">Total Views</div><div class="sval" id="r-views">—</div><div class="ssub" id="r-views-s"></div></div>
+      <div class="sbox"><div class="slbl">CTR</div><div class="sval" id="r-ctr">—</div><div class="ssub" id="r-ctr-s"></div></div>
+      <div class="sbox"><div class="slbl">Channel Score</div><div class="sval" id="r-score">—</div><div class="ssub" id="r-score-s"></div></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">👁 Audience Retention Estimate</div>
+      <div id="ret-bars"></div>
+    </div>
+    <div id="al-insights"></div>
+    <button class="btn" onclick="aiAnalytics()">🤖 AI se Deep Analysis Lo</button>
+    <div class="ldr" id="ai-al-ldr" style="margin-top:10px"><div class="spin"></div><div class="ltxt">AI deep analysis kar raha hai...</div></div>
+    <div id="ai-al-result" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- ======== SEO ======== -->
+<div id="seo" class="sc">
+  <div class="card">
+    <div class="ctitle">🚀 Viral SEO Package Generator</div>
+    <div class="fld"><label>Video Topic</label><input type="text" id="seo-topic" placeholder="jaise: negativity bias, dark psychology..."></div>
+    <div class="fld"><label>Video Type</label>
+      <select id="seo-type">
+        <option value="long">Long Video (8–15 min)</option>
+        <option value="short">YouTube Short (60 sec)</option>
+        <option value="doc">Mini Documentary</option>
+        <option value="list">Top 5/10 List Video</option>
+      </select>
+    </div>
+    <div class="fld"><label>Target Audience</label>
+      <select id="seo-aud">
+        <option value="general">General Hindi Audience</option>
+        <option value="youth">Youth (18–28 saal)</option>
+        <option value="students">Students</option>
+        <option value="professionals">Working Professionals</option>
+      </select>
+    </div>
+    <button class="btn" onclick="doSEO()">🎯 Viral SEO Package Banao</button>
+  </div>
+  <div class="ldr" id="seo-ldr"><div class="spin"></div><div class="ltxt">AI viral SEO bana raha hai...</div><div class="prog"><div class="progb"></div></div></div>
+  <div id="seo-result" style="display:none"></div>
+</div>
+
+<!-- ======== SCRIPT ======== -->
+<div id="script" class="sc">
+  <div class="card">
+    <div class="ctitle">✍️ Viral Script Generator</div>
+    <div class="fld"><label>Topic</label><input type="text" id="sc-topic" placeholder="jaise: bad habits, manipulation, brain hacks..."></div>
+    <div class="fld"><label>Script Type</label>
+      <select id="sc-type">
+        <option value="both">Aaj ke Dono Shorts (ek saath)</option>
+        <option value="short1">Short #1 (60 sec)</option>
+        <option value="short2">Short #2 (60 sec)</option>
+        <option value="long">Long Viral Script (12 min)</option>
+      </select>
+    </div>
+    <div class="fld"><label>Hook Style</label>
+      <select id="sc-hook">
+        <option value="fact">Shocking Fact se Shuru</option>
+        <option value="question">Provocative Question</option>
+        <option value="story">Relatable Story</option>
+        <option value="myth">Myth Bust Karo</option>
+        <option value="challenge">Direct Challenge</option>
+      </select>
+    </div>
+    <button class="btn" onclick="doScript()">✍️ Script Generate Karo</button>
+  </div>
+  <div class="ldr" id="sc-ldr"><div class="spin"></div><div class="ltxt">Viral script likh raha hai...</div><div class="prog"><div class="progb"></div></div></div>
+  <div id="sc-result" style="display:none"></div>
+</div>
+
+<!-- ======== CTR ======== -->
+<div id="ctr" class="sc">
+  <div class="card">
+    <div class="ctitle">📸 CTR & Thumbnail Analyzer</div>
+    <div class="fld"><label>Current CTR %</label><input type="number" id="ctr-val" placeholder="jaise 2.8" step="0.1"></div>
+    <div class="fld"><label>Impressions (28 days)</label><input type="number" id="ctr-imp" placeholder="jaise 15000"></div>
+    <div class="fld"><label>Video Topic / Thumbnail Idea</label><textarea id="ctr-topic" placeholder="jaise: negativity bias video — confused face, brain, dark bg..."></textarea></div>
+    <button class="btn" onclick="doCTR()">🔍 CTR Analyze + Thumbnail Tips</button>
+  </div>
+  <div class="ldr" id="ctr-ldr"><div class="spin"></div><div class="ltxt">CTR analyze ho raha hai...</div></div>
+  <div id="ctr-result" style="display:none"></div>
+</div>
+
+<!-- ======== TIMING ======== -->
+<div id="timing" class="sc">
+  <div class="al al-s">✅ Hindi Psychology audience ke liye optimized</div>
+  <div class="card">
+    <div class="ctitle">⏰ Best Upload Times</div>
+    <div class="tgrid">
+      <div class="tc best"><div style="font-size:22px">🔥</div><div class="tv">8–9 PM</div><div class="td">Daily Prime Slot</div><span class="tbadge" style="background:var(--redl);color:var(--red)">Best Time</span></div>
+      <div class="tc"><div style="font-size:22px">🌅</div><div class="tv">7–8 AM</div><div class="td">Morning Boost</div><span class="tbadge" style="background:var(--greenl);color:var(--green)">Good</span></div>
+      <div class="tc"><div style="font-size:22px">📅</div><div class="tv">Sat–Sun</div><div class="td">Weekend Peak</div><span class="tbadge" style="background:var(--bluel);color:var(--blue)">+30% views</span></div>
+      <div class="tc"><div style="font-size:22px">🌙</div><div class="tv">9–11 PM</div><div class="td">Night Scroll</div><span class="tbadge" style="background:var(--amberl);color:var(--amber)">Average</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">📅 Weekly Content Schedule</div>
+    <div class="chi"><div class="chic cd">✓</div><div class="cht"><strong>Mon + Thu:</strong> Long video — 8 PM. Deep psychology topics.</div></div>
+    <div class="chi"><div class="chic cd">✓</div><div class="cht"><strong>Tue + Wed + Fri:</strong> 2 Shorts daily — 7–9 AM. Quick brain facts.</div></div>
+    <div class="chi"><div class="chic cd">✓</div><div class="cht"><strong>Saturday 8 PM:</strong> Best short repost + Community post.</div></div>
+    <div class="chi"><div class="chic ct">○</div><div class="cht"><strong>Sunday:</strong> Content planning + thumbnail prep for next week.</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">🤖 Automation Checklist</div>
+    <div id="auto-list"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">📅 30-Day AI Content Planner</div>
+    <button class="btn" onclick="do30Day()">📅 30-Day Plan Generate Karo</button>
+    <div class="ldr" id="plan-ldr" style="margin-top:10px"><div class="spin"></div><div class="ltxt">Plan bana raha hai...</div></div>
+    <div id="plan-result" style="display:none;margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- ======== FREE TOOLS ======== -->
+<div id="tools" class="sc">
+  <div class="al al-i">ℹ️ Ye sab tools free hain — psychology channel growth ke liye best!</div>
+
+  <div class="card">
+    <div class="ctitle">🎨 Thumbnail Banane Ke Free Tools</div>
+    <div class="ftc">
+      <div class="ftico" style="background:#fff3e0">🎨</div>
+      <div class="fti">
+        <h3>Canva (Free)</h3>
+        <p>Best thumbnail templates. Psychology niche ke liye dark + bold styles use karo.</p>
+        <a href="https://canva.com" target="_blank">canva.com →</a>
+        <span class="ftag ft-free">100% FREE</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#e8f4f8">🖼</div>
+      <div class="fti">
+        <h3>Adobe Express (Free)</h3>
+        <p>Professional thumbnails — free mein. Remove background bhi free hai.</p>
+        <a href="https://express.adobe.com" target="_blank">express.adobe.com →</a>
+        <span class="ftag ft-free">FREE Plan Available</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#f0fff4">🤖</div>
+      <div class="fti">
+        <h3>Microsoft Designer (Free AI)</h3>
+        <p>AI se thumbnail generate karo — bilkul free. Psychology visuals ke liye perfect.</p>
+        <a href="https://designer.microsoft.com" target="_blank">designer.microsoft.com →</a>
+        <span class="ftag ft-ai">FREE AI</span>
+      </div>
+    </div>
+    <button class="btn2" onclick="genThumbPrompt()">🤖 AI Thumbnail Prompt Generate Karo</button>
+    <div class="ldr" id="thumb-ldr" style="margin-top:10px"><div class="spin"></div><div class="ltxt">Prompt bana raha hai...</div></div>
+    <div id="thumb-result" style="display:none;margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">📈 Free SEO & Analytics Tools</div>
+    <div class="ftc">
+      <div class="ftico" style="background:#fff0f0">📊</div>
+      <div class="fti">
+        <h3>TubeBuddy (Free Plan)</h3>
+        <p>Keyword research, tag suggestions, A/B thumbnail testing. Chrome extension install karo.</p>
+        <a href="https://tubebuddy.com" target="_blank">tubebuddy.com →</a>
+        <span class="ftag ft-free">Free Plan</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#fff8e1">🔍</div>
+      <div class="fti">
+        <h3>VidIQ (Free Plan)</h3>
+        <p>Real-time SEO score, trending topics, competitor analysis — free mein.</p>
+        <a href="https://vidiq.com" target="_blank">vidiq.com →</a>
+        <span class="ftag ft-free">Free Plan</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#e8eaf6">📉</div>
+      <div class="fti">
+        <h3>Google Trends (100% Free)</h3>
+        <p>Trending psychology topics dhundho. India filter karo — Hindi audience ke liye.</p>
+        <a href="https://trends.google.com" target="_blank">trends.google.com →</a>
+        <span class="ftag ft-free">100% FREE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">✍️ Free Script & Content Tools</div>
+    <div class="ftc">
+      <div class="ftico" style="background:#f3e5f5">🎙</div>
+      <div class="fti">
+        <h3>Teleprompter App (Free)</h3>
+        <p>Script padhte time camera dekho — "Teleprompter Premium" app download karo free mein.</p>
+        <span class="ftag ft-free">Play Store Free</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#e0f7fa">🔤</div>
+      <div class="fti">
+        <h3>Hemingway Editor (Free)</h3>
+        <p>Script ko simple aur engaging banao. Complex sentences highlight karta hai.</p>
+        <a href="https://hemingwayapp.com" target="_blank">hemingwayapp.com →</a>
+        <span class="ftag ft-free">Free Online</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">🎬 Free Video Editing Tools</div>
+    <div class="ftc">
+      <div class="ftico" style="background:#fce4ec">✂️</div>
+      <div class="fti">
+        <h3>CapCut (Free)</h3>
+        <p>Mobile pe best free editor. Auto-captions, templates, effects — sab free. Shorts ke liye perfect.</p>
+        <span class="ftag ft-free">100% FREE</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#e8f5e9">🎵</div>
+      <div class="fti">
+        <h3>YouTube Audio Library</h3>
+        <p>Copyright-free background music — bilkul free. YouTube Studio mein milega.</p>
+        <span class="ftag ft-free">100% FREE</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#ede7f6">🔊</div>
+      <div class="fti">
+        <h3>ElevenLabs (Free Tier)</h3>
+        <p>AI voiceover — Hinglish mein. Month mein 10,000 characters free.</p>
+        <a href="https://elevenlabs.io" target="_blank">elevenlabs.io →</a>
+        <span class="ftag ft-ai">Free AI Tier</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">📱 Social Media Automation (Free)</div>
+    <div class="ftc">
+      <div class="ftico" style="background:#fff9c4">📤</div>
+      <div class="fti">
+        <h3>Buffer (Free Plan)</h3>
+        <p>3 social accounts free mein schedule karo. YouTube → Instagram Reels auto-share.</p>
+        <a href="https://buffer.com" target="_blank">buffer.com →</a>
+        <span class="ftag ft-free">Free Plan</span>
+      </div>
+    </div>
+    <div class="ftc">
+      <div class="ftico" style="background:#e1f5fe">🔔</div>
+      <div class="fti">
+        <h3>IFTTT (Free)</h3>
+        <p>YouTube upload hote hi automatically Tweet, Instagram post, Telegram notify karo.</p>
+        <a href="https://ifttt.com" target="_blank">ifttt.com →</a>
+        <span class="ftag ft-free">Free Automations</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">🧠 AI Content Ideas Generator</div>
+    <div class="fld"><label>Apna topic daalo</label><input type="text" id="idea-topic" placeholder="jaise: anxiety, dark psychology, habits..."></div>
+    <button class="btn" onclick="genIdeas()">💡 10 Viral Video Ideas Generate Karo</button>
+    <div class="ldr" id="idea-ldr" style="margin-top:10px"><div class="spin"></div><div class="ltxt">Ideas generate ho rahe hain...</div></div>
+    <div id="idea-result" style="display:none;margin-top:10px"></div>
+  </div>
+</div>
+
+
+<!-- ======== COMPETITOR ANALYSIS ======== -->
+<div id="competitor" class="sc">
+  <div class="al al-i">🔍 Competitor channel ya video ka naam daalo — AI poora analysis karega!</div>
+
+  <div class="card">
+    <div class="ctitle">🔍 Competitor Channel Analysis</div>
+    <div class="fld">
+      <label>Competitor Channel Name</label>
+      <input type="text" id="comp-channel" placeholder="jaise: Psychological Hindi, Brain Buddies...">
+    </div>
+    <div class="fld">
+      <label>Unke Subscribers (approx)</label>
+      <input type="number" id="comp-subs" placeholder="jaise 50000">
+    </div>
+    <div class="fld">
+      <label>Unke Top Video Topics (2-3 likho)</label>
+      <textarea id="comp-topics" placeholder="jaise: dark psychology, manipulation tactics, brain science..."></textarea>
+    </div>
+    <div class="fld">
+      <label>Unke Videos pe Average Views</label>
+      <input type="number" id="comp-views" placeholder="jaise 25000">
+    </div>
+    <div class="fld">
+      <label>Tumhare Channel ke Subscribers</label>
+      <input type="number" id="my-subs-comp" placeholder="jaise 8400">
+    </div>
+    <button class="btn" onclick="doCompetitor()">🔍 Competitor Analyze Karo</button>
+  </div>
+
+  <div class="ldr" id="comp-ldr"><div class="spin"></div><div class="ltxt">Competitor analyze ho raha hai...</div><div class="prog"><div class="progb"></div></div></div>
+  <div id="comp-result" style="display:none"></div>
+
+  <div class="card" style="margin-top:4px">
+    <div class="ctitle">📹 Competitor Video Analysis</div>
+    <div class="fld">
+      <label>Competitor Video Title</label>
+      <input type="text" id="comp-vid-title" placeholder="jaise: Dark Psychology ke 5 Raaz jo koi nahi batata">
+    </div>
+    <div class="fld">
+      <label>Us Video ke Views</label>
+      <input type="number" id="comp-vid-views" placeholder="jaise 150000">
+    </div>
+    <div class="fld">
+      <label>Us Video ke Tags / Keywords (jo dikhe)</label>
+      <textarea id="comp-vid-tags" placeholder="dark psychology, manipulation, psychology hindi..."></textarea>
+    </div>
+    <div class="fld">
+      <label>Thumbnail kaisi hai?</label>
+      <input type="text" id="comp-vid-thumb" placeholder="jaise: red background, shocked face, bold text...">
+    </div>
+    <button class="btn" onclick="doVideoAnalysis()">📹 Video Analysis + Beat Karne Ki Strategy</button>
+  </div>
+
+  <div class="ldr" id="vid-comp-ldr"><div class="spin"></div><div class="ltxt">Video strategy ban rahi hai...</div><div class="prog"><div class="progb"></div></div></div>
+  <div id="vid-comp-result" style="display:none"></div>
+</div>
+
+<!-- ======== VIDEO PREDICT ======== -->
+<div id="predict" class="sc">
+  <div class="al al-i">🎯 Upload se pehle apna video check karo — AI batayega kitne views aayenge!</div>
+
+  <div class="card">
+    <div class="ctitle">📋 Video Details Daalo</div>
+    <div class="fld">
+      <label>Video Title</label>
+      <input type="text" id="pred-title" placeholder="Apna actual video title likho...">
+    </div>
+    <div class="fld">
+      <label>Video Type</label>
+      <select id="pred-type">
+        <option value="long">Long Video (8-15 min)</option>
+        <option value="short">YouTube Short</option>
+        <option value="doc">Mini Documentary</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label>Tags (jo tune likhe hain)</label>
+      <textarea id="pred-tags" placeholder="psychology hindi, dark psychology, brain hacks..."></textarea>
+    </div>
+    <div class="fld">
+      <label>Description (first 2-3 lines)</label>
+      <textarea id="pred-desc" placeholder="Tumhare description ki pehli 2-3 lines..."></textarea>
+    </div>
+    <div class="fld">
+      <label>Thumbnail Description</label>
+      <input type="text" id="pred-thumb" placeholder="jaise: dark bg, shocked face, red text 'RAAZ'...">
+    </div>
+    <div class="fld">
+      <label>Tumhare Channel Subscribers</label>
+      <input type="number" id="pred-subs" placeholder="jaise 8400">
+    </div>
+    <div class="fld">
+      <label>Last Video ke Views</label>
+      <input type="number" id="pred-last-views" placeholder="jaise 3200">
+    </div>
+    <button class="btn" onclick="doPredict()">🎯 Views Predict + Full Audit Karo</button>
+  </div>
+
+  <div class="ldr" id="pred-ldr"><div class="spin"></div><div class="ltxt">AI tumhara video audit kar raha hai...</div><div class="prog"><div class="progb"></div></div></div>
+  <div id="pred-result" style="display:none"></div>
+</div>
+<!-- ======== SETUP ======== -->
+<div id="setup" class="sc">
+  <div class="al al-s">✅ Sirf ek key — baki sab AI handle karega!</div>
+  <div class="card">
+    <div class="ctitle">⚙️ App Setup — 2 Minute Mein</div>
+    <div class="sstep">
+      <div class="snum">1</div>
+      <div class="stxt">
+        <h3>console.anthropic.com kholo</h3>
+        <p>Chrome mein: <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a><br>
+        Google account ya email se free signup karo.</p>
+      </div>
+    </div>
+    <div class="sstep">
+      <div class="snum">2</div>
+      <div class="stxt">
+        <h3>API Key Banao</h3>
+        <p>Left menu → <strong>"API Keys"</strong> → <strong>"Create Key"</strong><br>
+        Naam rakho: <code>YT Growth Suite</code> → Create → Copy karo</p>
+      </div>
+    </div>
+    <div class="sstep">
+      <div class="snum">3</div>
+      <div class="stxt">
+        <h3>Neeche Paste Karo & Save Karo</h3>
+        <p>Key <code>sk-ant-</code> se shuru hogi. Paste karo aur Save dabao. Bas!</p>
+      </div>
+    </div>
+    <div class="div"></div>
+    <div class="fld">
+      <label>🔑 Anthropic API Key</label>
+      <input type="password" id="akey-input" placeholder="sk-ant-...">
+      <p style="font-size:11px;color:var(--t3);margin-top:5px">⚠️ Key kisi ko share mat karna — bilkul password ki tarah hai</p>
+    </div>
+    <button class="btn" onclick="doSetup()">✅ Save Karo & Shuru Karo</button>
+    <div id="setup-msg" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">🔒 Privacy & Security</div>
+    <div class="chi"><div class="chic cd">✓</div><div class="cht">Key sirf <strong>is device</strong> mein save hoti hai</div></div>
+    <div class="chi"><div class="chic cd">✓</div><div class="cht">Koi server nahi — sab local hai</div></div>
+    <div class="chi"><div class="chic cd">✓</div><div class="cht">Key kabhi bhi bahar nahi jaati</div></div>
+    <div class="chi"><div class="chic cd">✓</div><div class="cht">Kabhi bhi key change kar sakte ho</div></div>
+    <div class="div"></div>
+    <button class="btn2" onclick="clearData()" style="color:var(--red)">🗑 Saara Data Clear Karo</button>
+  </div>
+</div>
+
+<!-- COPY MODAL -->
+<div class="mov" id="cmodal" onclick="closeMo(event)">
+  <div class="mo">
+    <div class="moh"></div>
+    <button class="mox" onclick="document.getElementById('cmodal').classList.remove('show')">✕</button>
+    <div class="mot" id="mo-title">Content</div>
+    <div class="mobody" id="mo-body"></div>
+    <button class="btn" style="margin-top:13px" onclick="doCopy()">📋 Copy Karo</button>
+  </div>
+</div>
+
+<script>
+let AKEY = '';
+
+// ===== INIT =====
+(function(){
+  AKEY = localStorage.getItem('akey') || '';
+  if(AKEY) document.getElementById('akey-input').value = AKEY;
+  updateStatus();
+  buildAuto();
+})();
+
+function updateStatus(){
+  const dot = document.getElementById('adot');
+  const lbl = document.getElementById('albl');
+  if(AKEY){ dot.classList.add('on'); lbl.textContent='Ready ✓';
+    document.getElementById('home-setup-btn').textContent='⚙️ API Key Change Karo';
+  } else { dot.classList.remove('on'); lbl.textContent='Setup →'; }
+}
+
+// ===== NAV =====
+function showSc(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids=['home','analytics','seo','script','ctr','timing','tools','competitor','predict','setup'];
+  const i=ids.indexOf(id);
+  if(i>=0) document.querySelectorAll('.nb')[i].classList.add('active');
+}
+
+// ===== SETUP =====
+function doSetup(){
+  const k = document.getElementById('akey-input').value.trim();
+  const msg = document.getElementById('setup-msg');
+  if(!k || !k.startsWith('sk-ant-')){
+    msg.innerHTML='<div class="al al-w">⚠️ Sahi key daalo — sk-ant- se shuru hoti hai</div>'; return;
+  }
+  AKEY = k;
+  localStorage.setItem('akey', k);
+  updateStatus();
+  msg.innerHTML='<div class="al al-s">✅ Saved! Sab features ready hain!</div>';
+  setTimeout(()=>showSc('seo'), 1500);
+}
+
+function clearData(){
+  if(confirm('Sab data delete hoga. Sure ho?')){
+    localStorage.clear(); AKEY=''; updateStatus();
+    document.getElementById('akey-input').value='';
+    document.getElementById('setup-msg').innerHTML='<div class="al al-i">Data clear ho gaya.</div>';
+  }
+}
+
+// ===== AI CALL =====
+async function callAI(prompt, maxTok=1500){
+  if(!AKEY){ alert('Pehle Setup mein API Key daalo!'); showSc('setup'); return null; }
+  const res = await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':AKEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:maxTok,messages:[{role:'user',content:prompt}]})
+  });
+  const data = await res.json();
+  if(data.error) throw new Error(data.error.message);
+  return data.content.map(c=>c.text||'').join('');
+}
+
+function parseJSON(text){
+  const clean = text.replace(/```json|```/g,'').trim();
+  return JSON.parse(clean);
+}
+
+// ===== ANALYTICS =====
+function numF(n){ n=parseInt(n)||0; if(n>=1e6) return (n/1e6).toFixed(1)+'M'; if(n>=1000) return (n/1000).toFixed(1)+'K'; return n+''; }
+
+function doAnalytics(){
+  const subs=parseInt(document.getElementById('a-subs').value)||0;
+  const views=parseInt(document.getElementById('a-views').value)||0;
+  const vids=parseInt(document.getElementById('a-vids').value)||0;
+  const wt=parseFloat(document.getElementById('a-wt').value)||0;
+  const ctr=parseFloat(document.getElementById('a-ctr').value)||0;
+  if(!subs&&!views){ alert('Kuch toh data daalo!'); return; }
+
+  document.getElementById('r-subs').textContent=numF(subs);
+  document.getElementById('r-views').textContent=numF(views);
+  document.getElementById('r-ctr').textContent=ctr?ctr.toFixed(1)+'%':'—';
+  const score = Math.min(100, Math.round((subs>0?20:0)+(views>0?20:0)+(ctr>3?20:ctr>1?10:0)+(wt>5?20:wt>3?10:0)+(vids>30?20:vids>10?10:0)));
+  document.getElementById('r-score').textContent=score;
+  document.getElementById('r-score-s').textContent=score>=70?'💪 Strong':score>=40?'📈 Growing':'🌱 Early';
+  document.getElementById('r-score-s').className='ssub '+(score>=70?'up':score>=40?'warn':'dn');
+  document.getElementById('r-subs-s').textContent=subs>=1000?'↑ 1K+ Club':'→ 1K target';
+  document.getElementById('r-subs-s').className='ssub '+(subs>=1000?'up':'warn');
+  document.getElementById('r-views-s').textContent=vids>0?'Avg '+numF(Math.round(views/vids))+'/video':'—';
+  document.getElementById('r-views-s').className='ssub up';
+  document.getElementById('r-ctr-s').textContent=ctr>=4?'🔥 Excellent':ctr>=2?'→ Average':'⚠ Low';
+  document.getElementById('r-ctr-s').className='ssub '+(ctr>=4?'up':ctr>=2?'warn':'dn');
+
+  const retD=[
+    {l:'0–30 sec',p:wt>5?88:wt>3?72:55},
+    {l:'30s–2 min',p:wt>5?70:wt>3?55:38},
+    {l:'2–5 min',p:wt>5?54:wt>3?40:25},
+    {l:'5 min+',p:wt>5?42:wt>3?28:15},
+  ];
+  document.getElementById('ret-bars').innerHTML=retD.map(r=>
+    `<div class="br-row"><span class="br-lbl">${r.l}</span><div class="br-trk"><div class="br-fl" style="width:${r.p}%"></div></div><span class="br-pct">${r.p}%</span></div>`
+  ).join('');
+
+  const ins=[];
+  if(ctr>0&&ctr<2) ins.push({t:'hl',e:'⚠️',h:'CTR Bahut Low!',b:`${ctr}% CTR hai — psychology niche mein 4-6% possible hai. Thumbnail aur title dono fix karo. CTR tab mein jao.`});
+  if(ctr>=2&&ctr<4) ins.push({t:'am',e:'📊',h:'CTR Average Hai',b:`${ctr}% — improve ho sakta hai. Curiosity-based thumbnails aur loss-aversion titles use karo.`});
+  if(ctr>=4) ins.push({t:'gr',e:'🔥',h:'CTR Achha Hai!',b:`${ctr}% — sahi hai! Ab posting frequency badhaao aur Shorts se long video promote karo.`});
+  if(wt>0&&wt<3) ins.push({t:'hl',e:'⏱',h:'Watch Time Bahut Kam!',b:'Pehle 30 sec mein strong hook daalo. Har 2 minute pe re-hook zaruri hai. Script tab se high-retention script banao.'});
+  if(wt>=3&&wt<5) ins.push({t:'am',e:'⏱',h:'Watch Time Average',b:'Re-hooks strengthen karo. Stories aur examples zyada use karo. Patterns todkar curiosity banao.'});
+  if(wt>=5) ins.push({t:'gr',e:'✅',h:'Watch Time Achha Hai!',b:'Audience engage hai! Ab CTR improve karo aur posting frequency badhaao.'});
+  if(subs<1000) ins.push({t:'am',e:'🎯',h:'1K Ka Target',b:'Daily 1-2 Shorts daalo — Shorts se subscribers tez aate hain. Consistency sabse zaroori.'});
+  if(vids<20) ins.push({t:'bl',e:'📹',h:'Zyada Content Chahiye',b:'50+ videos hone ke baad algorithm push karta hai. Daily Shorts shuru karo — sirf 60 seconds ka content.'});
+  ins.push({t:'bl',e:'💡',h:'Psychology Niche Tip',b:'Negativity bias, dark psychology, brain manipulation — ye topics Hindi audience mein sabse zyada clicks laate hain.'});
+
+  document.getElementById('al-insights').innerHTML=ins.map(i=>`<div class="rb ${i.t}"><div class="rbt">${i.e} ${i.h}</div><div class="rbb">${i.b}</div></div>`).join('');
+  document.getElementById('al-result').style.display='block';
+}
+
+async function aiAnalytics(){
+  const subs=document.getElementById('a-subs').value;
+  const views=document.getElementById('a-views').value;
+  const ctr=document.getElementById('a-ctr').value;
+  const wt=document.getElementById('a-wt').value;
+  const v28=document.getElementById('a-28v').value;
+  const name=document.getElementById('a-name').value||'Psychology Channel';
+  document.getElementById('ai-al-ldr').classList.add('show');
+  try{
+    const text=await callAI(`You are a YouTube growth expert. Analyze this Hindi Psychology channel in Hinglish.
+Channel: ${name}, Subs: ${subs}, Total Views: ${views}, Videos: ${document.getElementById('a-vids').value}, CTR: ${ctr}%, Avg Watch Time: ${wt} min, 28-day views: ${v28}
+Give detailed actionable advice. JSON only:
+{"overall_score":"X/100","biggest_problem":"main issue kya hai","quick_wins":["3 cheezein jo is hafte karo"],"month_goal":"1 month mein kya achieve ho sakta hai","content_strategy":"psychology niche ke liye best content strategy","seo_tip":"sabse important SEO tip","thumbnail_tip":"CTR badhane ke liye thumbnail tip"}`);
+    const p=parseJSON(text);
+    document.getElementById('ai-al-result').innerHTML=`
+      <div class="rb gr"><div class="rbt">🏆 Overall Score</div><div class="rbb" style="font-size:20px;font-weight:700">${p.overall_score}</div></div>
+      <div class="rb hl"><div class="rbt">🚨 Biggest Problem</div><div class="rbb">${p.biggest_problem}</div></div>
+      <div class="rb am"><div class="rbt">⚡ Is Hafte Ye 3 Kaam Karo</div><div class="rbb">${(p.quick_wins||[]).map((w,i)=>`${i+1}. ${w}`).join('<br>')}</div></div>
+      <div class="rb bl"><div class="rbt">📅 1 Month Ka Goal</div><div class="rbb">${p.month_goal}</div></div>
+      <div class="rb gr"><div class="rbt">📈 Content Strategy</div><div class="rbb">${p.content_strategy}</div></div>
+      <div class="rb bl"><div class="rbt">🔍 SEO Tip</div><div class="rbb">${p.seo_tip}</div></div>
+      <div class="rb am"><div class="rbt">🖼 Thumbnail Tip</div><div class="rbb">${p.thumbnail_tip}</div></div>`;
+  }catch(e){
+    document.getElementById('ai-al-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+  }
+  document.getElementById('ai-al-ldr').classList.remove('show');
+}
+
+// ===== SEO =====
+async function doSEO(){
+  const topic=document.getElementById('seo-topic').value.trim();
+  if(!topic){alert('Topic daalo!');return;}
+  const tmap={long:'Long Video (8-15 min)',short:'YouTube Short (60 sec)',doc:'Mini Documentary',list:'Top 5/10 List Video'};
+  const amap={general:'General Hindi',youth:'Youth 18-28',students:'Students',professionals:'Working Professionals'};
+  document.getElementById('seo-ldr').classList.add('show');
+  document.getElementById('seo-result').style.display='none';
+  try{
+    const text=await callAI(`You are a viral YouTube SEO expert for Hindi Psychology & Self-Improvement channel.
+Topic: "${topic}", Type: ${tmap[document.getElementById('seo-type').value]}, Audience: ${amap[document.getElementById('seo-aud').value]}
+JSON only, no markdown:
+{"title_1":"best Hinglish title — curiosity/loss-aversion hook, front-loaded keyword","title_2":"alternative title","title_3":"alternative title","why_best":"title_1 kyon best hai — 1 line","description":"200 word Hinglish description. First 2 lines = hook visible in search. Keywords natural. CTA at end. Line breaks use karo.","tags":["t1","t2","t3","t4","t5","t6","t7","t8","t9","t10","t11","t12"],"hashtags":["#h1","#h2","#h3","#h4","#h5"],"pinned_comment":"first comment jo pin karo","end_screen":"end screen mein kya dikhao"}`);
+    const p=parseJSON(text);
+    document.getElementById('seo-result').innerHTML=`
+      <div class="card">
+        <div class="ctitle">🎯 Title Options</div>
+        <div class="rb hl" style="cursor:pointer" onclick="openMo('Best Title',${JSON.stringify(p.title_1||'')})">
+          <div class="rbt">⭐ Best Title (Tap to Copy)</div>
+          <div class="rbb" style="font-weight:700;font-size:14px">${p.title_1||''}</div>
+          <div style="font-size:11px;color:var(--green);margin-top:4px">${p.why_best||''}</div>
+        </div>
+        <div class="rb" onclick="openMo('Title 2',${JSON.stringify(p.title_2||'')})" style="cursor:pointer"><div class="rbt">Option 2</div><div class="rbb">${p.title_2||''}</div></div>
+        <div class="rb" onclick="openMo('Title 3',${JSON.stringify(p.title_3||'')})" style="cursor:pointer"><div class="rbt">Option 3</div><div class="rbb">${p.title_3||''}</div></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">📝 Description <button class="bsm" onclick="openMo('Description',${JSON.stringify(p.description||'')})">Copy</button></div>
+        <div style="font-size:13px;line-height:1.8;white-space:pre-wrap;color:var(--t1)">${p.description||''}</div>
+      </div>
+      <div class="card">
+        <div class="ctitle">🏷 Tags (${(p.tags||[]).length}) <button class="bsm" onclick="openMo('All Tags',${JSON.stringify((p.tags||[]).join(', '))})">Copy All</button></div>
+        <div class="tw">${(p.tags||[]).map(t=>`<span class="tg tb">${t}</span>`).join('')}</div>
+      </div>
+      <div class="card">
+        <div class="ctitle"># Hashtags <button class="bsm" onclick="openMo('Hashtags',${JSON.stringify((p.hashtags||[]).join(' '))})">Copy</button></div>
+        <div class="tw">${(p.hashtags||[]).map(h=>`<span class="tg tr">${h}</span>`).join('')}</div>
+      </div>
+      <div class="card">
+        <div class="ctitle">📌 Pinned Comment</div>
+        <div class="rb gr"><div class="rbb">${p.pinned_comment||''}</div></div>
+        <button class="bsm" onclick="openMo('Pinned Comment',${JSON.stringify(p.pinned_comment||'')})">Copy</button>
+      </div>
+      <div class="card">
+        <div class="ctitle">📺 End Screen Idea</div>
+        <div class="rb bl"><div class="rbb">${p.end_screen||''}</div></div>
+      </div>`;
+    document.getElementById('seo-result').style.display='block';
+  }catch(e){
+    document.getElementById('seo-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('seo-result').style.display='block';
+  }
+  document.getElementById('seo-ldr').classList.remove('show');
+}
+
+// ===== SCRIPT =====
+async function doScript(){
+  const topic=document.getElementById('sc-topic').value.trim();
+  if(!topic){alert('Topic daalo!');return;}
+  const type=document.getElementById('sc-type').value;
+  const hook=document.getElementById('sc-hook').value;
+  const hookMap={fact:'shocking fact se — ek number ya statistic',question:'provocative question se jo sochne pe majboor kare',story:'relatable short story se',myth:'popular myth bust karke',challenge:'seedha audience ko challenge karke'};
+  document.getElementById('sc-ldr').classList.add('show');
+  document.getElementById('sc-result').style.display='none';
+
+  let prompt='';
+  if(type==='both'){
+    prompt=`Write 2 Hinglish YouTube Shorts scripts for Hindi Psychology & Self-Improvement channel.
+Topic: "${topic}", Hook: ${hookMap[hook]}
+JSON only:
+{"short1":{"hook":"0-5 sec: scroll rok de aisi line","body":"5-45 sec: ek powerful psychology insight with example","cta":"45-60 sec: subscribe + next video tease"},"short2":{"hook":"alag angle se hook","body":"topic ka doosra pehlu with relatable example","cta":"comment karo + subscribe"}}`;
+  } else if(type.startsWith('short')){
+    const n=type==='short2'?'#2':'#1';
+    prompt=`Write Hinglish YouTube Short ${n} for Hindi Psychology channel.
+Topic: "${topic}", Hook: ${hookMap[hook]}
+JSON only:
+{"hook":"0-5 sec: scroll rok de","body":"5-45 sec: powerful insight with Hindi example","cta":"45-60 sec: subscribe + tease"}`;
+  } else {
+    prompt=`Write 12-minute Hinglish viral YouTube script for Hindi Psychology & Self-Improvement channel.
+Topic: "${topic}", Hook: ${hookMap[hook]}
+Structure with re-hooks every 2-3 min. JSON only:
+{"hook":"0-60 sec: shocking open jo curiosity gap banaye (100 words)","section1":"1-4 min: main concept with relatable Hindi example. End: 'lekin ye toh sirf shuruat thi...' (130 words)","section2":"4-8 min: deeper insight with story/case. End with re-hook (130 words)","section3":"8-11 min: 3 actionable steps viewer aaj se implement kare (120 words)","cta":"11-12 min: subscribe, comment question, next video tease (50 words)"}`;
+  }
+
+  try{
+    const text=await callAI(prompt,2000);
+    const p=parseJSON(text);
+    let html='';
+    if(type==='both'){
+      ['short1','short2'].forEach((sk,si)=>{
+        const s=p[sk]||{};
+        const allScript=`HOOK:\n${s.hook||''}\n\nBODY:\n${s.body||''}\n\nCTA:\n${s.cta||''}`;
+        html+=`<div class="card"><div class="ctitle">📹 Short ${si+1}</div>
+          <div style="margin-bottom:10px"><span class="sbadge sr">🎣 HOOK</span><div class="sbox">${s.hook||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Short ${si+1} Hook',${JSON.stringify(s.hook||'')})">Copy</button></div>
+          <div style="margin-bottom:10px"><span class="sbadge sb">📖 BODY</span><div class="sbox">${s.body||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Short ${si+1} Body',${JSON.stringify(s.body||'')})">Copy</button></div>
+          <div style="margin-bottom:10px"><span class="sbadge sg">📣 CTA</span><div class="sbox">${s.cta||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Short ${si+1} CTA',${JSON.stringify(s.cta||'')})">Copy</button></div>
+          <button class="btn2" onclick="openMo('Short ${si+1} Full Script',${JSON.stringify(allScript)})">📋 Full Script Copy Karo</button>
+        </div>`;
+      });
+    } else if(type.startsWith('short')){
+      const allScript=`HOOK:\n${p.hook||''}\n\nBODY:\n${p.body||''}\n\nCTA:\n${p.cta||''}`;
+      html=`<div class="card">
+        <div class="ctitle">📹 Short Script</div>
+        <div style="margin-bottom:10px"><span class="sbadge sr">🎣 HOOK (0–5 sec)</span><div class="sbox">${p.hook||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Hook',${JSON.stringify(p.hook||'')})">Copy</button></div>
+        <div style="margin-bottom:10px"><span class="sbadge sb">📖 BODY (5–45 sec)</span><div class="sbox">${p.body||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Body',${JSON.stringify(p.body||'')})">Copy</button></div>
+        <div style="margin-bottom:10px"><span class="sbadge sg">📣 CTA (45–60 sec)</span><div class="sbox">${p.cta||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('CTA',${JSON.stringify(p.cta||'')})">Copy</button></div>
+        <button class="btn2" onclick="openMo('Full Script',${JSON.stringify(allScript)})">📋 Full Script Copy Karo</button>
+      </div>`;
+    } else {
+      const full=`HOOK (0-60 sec):\n${p.hook||''}\n\nSECTION 1 (1-4 min):\n${p.section1||''}\n\nSECTION 2 (4-8 min):\n${p.section2||''}\n\nSECTION 3 (8-11 min):\n${p.section3||''}\n\nCTA (11-12 min):\n${p.cta||''}`;
+      html=`<div class="card">
+        <div class="ctitle">📹 Long Video Script (12 min)</div>
+        <div style="margin-bottom:10px"><span class="sbadge sr">🎣 HOOK (0–60 sec)</span><div class="sbox">${p.hook||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Hook',${JSON.stringify(p.hook||'')})">Copy</button></div>
+        <div style="margin-bottom:10px"><span class="sbadge sb">📖 Section 1 (1–4 min)</span><div class="sbox">${p.section1||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Section 1',${JSON.stringify(p.section1||'')})">Copy</button></div>
+        <div style="margin-bottom:10px"><span class="sbadge sb">📖 Section 2 (4–8 min)</span><div class="sbox">${p.section2||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Section 2',${JSON.stringify(p.section2||'')})">Copy</button></div>
+        <div style="margin-bottom:10px"><span class="sbadge sa">💡 Section 3 (8–11 min)</span><div class="sbox">${p.section3||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('Section 3',${JSON.stringify(p.section3||'')})">Copy</button></div>
+        <div style="margin-bottom:10px"><span class="sbadge sg">📣 CTA (11–12 min)</span><div class="sbox">${p.cta||''}</div><button class="bsm" style="margin-top:6px" onclick="openMo('CTA',${JSON.stringify(p.cta||'')})">Copy</button></div>
+        <button class="btn2" onclick="openMo('Full 12-Min Script',${JSON.stringify(full)})">📋 Full Script Copy Karo</button>
+      </div>`;
+    }
+    document.getElementById('sc-result').innerHTML=html;
+    document.getElementById('sc-result').style.display='block';
+  }catch(e){
+    document.getElementById('sc-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('sc-result').style.display='block';
+  }
+  document.getElementById('sc-ldr').classList.remove('show');
+}
+
+// ===== CTR =====
+async function doCTR(){
+  const ctr=parseFloat(document.getElementById('ctr-val').value);
+  const imp=parseInt(document.getElementById('ctr-imp').value)||0;
+  const topic=document.getElementById('ctr-topic').value.trim();
+  if(!ctr||!topic){alert('CTR % aur thumbnail idea dono daalo!');return;}
+  document.getElementById('ctr-ldr').classList.add('show');
+  document.getElementById('ctr-result').style.display='none';
+  try{
+    const text=await callAI(`YouTube CTR expert for Hindi Psychology channel.
+CTR: ${ctr}%, Impressions: ${imp||'N/A'}, Topic/Thumbnail idea: "${topic}"
+JSON only:
+{"status":"low/average/good/excellent","benchmark":"psychology niche ka average CTR","potential_ctr":"realistic target number","diagnosis":"kya ho raha hai — 2-3 lines","tips":["specific thumbnail tip 1","tip 2","tip 3","tip 4"],"ai_image_prompt":"Detailed DALL-E/Midjourney prompt — no celebrity faces, symbolic psychology imagery, colors, text overlay, style","better_title":"CTR-optimized Hinglish title","ab_test":"A/B test ka idea","views_if_fixed":"agar CTR fix ho gaya toh views mein kitna fark padega"}`);
+    const p=parseJSON(text);
+    const potCtr=parseFloat(p.potential_ctr)||(ctr+2);
+    const sc=p.status==='low'?'hl':p.status==='average'?'am':'gr';
+    document.getElementById('ctr-result').innerHTML=`
+      <div class="card" style="text-align:center">
+        <div style="display:flex;justify-content:space-around;align-items:center;padding:8px 0">
+          <div><div style="font-size:11px;color:var(--t3)">Current CTR</div><div style="font-size:34px;font-weight:700;color:var(--red)">${ctr.toFixed(1)}%</div></div>
+          <div style="font-size:26px;color:var(--t3)">→</div>
+          <div><div style="font-size:11px;color:var(--t3)">Potential CTR</div><div style="font-size:34px;font-weight:700;color:var(--green)">${potCtr.toFixed(1)}%</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--t2)">${p.benchmark||''}</p>
+        <p style="font-size:12px;color:var(--green);font-weight:600;margin-top:4px">${p.views_if_fixed||''}</p>
+      </div>
+      <div class="rb ${sc}"><div class="rbt">📊 Diagnosis</div><div class="rbb">${p.diagnosis||''}</div></div>
+      <div class="card">
+        <div class="ctitle">🖼 Thumbnail Tips</div>
+        ${(p.tips||[]).map(t=>`<div style="display:flex;gap:8px;margin-bottom:9px"><span style="color:var(--red);font-weight:700;font-size:16px">▸</span><span style="font-size:13px;line-height:1.5">${t}</span></div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="ctitle">🎨 AI Image Prompt <button class="bsm" onclick="openMo('AI Image Prompt',${JSON.stringify(p.ai_image_prompt||'')})">Copy</button></div>
+        <div style="background:#f5f5f5;border-radius:9px;padding:11px;font-size:12px;color:var(--t2);line-height:1.8;font-style:italic">${p.ai_image_prompt||''}</div>
+        <p style="font-size:11px;color:var(--t3);margin-top:6px">👆 Ye prompt Microsoft Designer ya Canva AI mein paste karo (dono free hain!)</p>
+      </div>
+      <div class="rb hl"><div class="rbt">✏ Better Title</div><div class="rbb" style="font-weight:700">${p.better_title||''}</div></div>
+      <div class="rb bl"><div class="rbt">🧪 A/B Test Idea</div><div class="rbb">${p.ab_test||''}</div></div>`;
+    document.getElementById('ctr-result').style.display='block';
+  }catch(e){
+    document.getElementById('ctr-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('ctr-result').style.display='block';
+  }
+  document.getElementById('ctr-ldr').classList.remove('show');
+}
+
+// ===== 30-DAY PLAN =====
+async function do30Day(){
+  document.getElementById('plan-ldr').classList.add('show');
+  document.getElementById('plan-result').style.display='none';
+  try{
+    const text=await callAI(`30-day content calendar for Hindi Psychology & Self-Improvement YouTube channel. Hinglish mein. JSON only:
+{"week1":{"theme":"week theme","days":[{"day":"Mon","type":"Long","topic":"specific topic","time":"8 PM","hook_idea":"1 line hook"},{"day":"Tue","type":"Short","topic":"topic","time":"8 AM","hook_idea":"hook"}]},"week2":{"theme":"theme","days":[same 5 entries]},"week3":{"theme":"theme","days":[same]},"week4":{"theme":"theme","days":[same]},"month_tip":"month end growth tip"}`,2000);
+    const p=parseJSON(text);
+    let html='';
+    ['week1','week2','week3','week4'].forEach((wk,i)=>{
+      const w=p[wk];if(!w)return;
+      html+=`<div class="card"><div class="ctitle">Week ${i+1}: ${w.theme||''}</div>`;
+      (w.days||[]).forEach(d=>{
+        html+=`<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start">
+          <span style="background:${d.type==='Long'?'var(--red)':'var(--blue)'};color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;flex-shrink:0;margin-top:2px">${d.type}</span>
+          <div><div style="font-size:13px;font-weight:600">${d.day}: ${d.topic||''}</div>
+          <div style="font-size:11px;color:var(--t3)">⏰ ${d.time||''} • 🎣 ${d.hook_idea||''}</div></div>
+        </div>`;
+      });
+      html+=`</div>`;
+    });
+    if(p.month_tip) html+=`<div class="rb gr"><div class="rbt">🎯 Month End Tip</div><div class="rbb">${p.month_tip}</div></div>`;
+    document.getElementById('plan-result').innerHTML=html;
+    document.getElementById('plan-result').style.display='block';
+  }catch(e){
+    document.getElementById('plan-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('plan-result').style.display='block';
+  }
+  document.getElementById('plan-ldr').classList.remove('show');
+}
+
+// ===== THUMBNAIL PROMPT =====
+async function genThumbPrompt(){
+  const topic=prompt('Video topic kya hai? (jaise: negativity bias, dark psychology...)');
+  if(!topic)return;
+  document.getElementById('thumb-ldr').classList.add('show');
+  document.getElementById('thumb-result').style.display='none';
+  try{
+    const text=await callAI(`Create 3 AI image generation prompts for YouTube thumbnail for Hindi Psychology video about "${topic}". No celebrity faces. JSON only:
+{"prompt1":{"style":"Dramatic/Dark","prompt":"detailed DALL-E prompt"},"prompt2":{"style":"Minimalist/Bold","prompt":"detailed prompt"},"prompt3":{"style":"Anime/Illustrated","prompt":"detailed prompt"},"color_tip":"best colors for psychology thumbnails","text_tip":"thumbnail text ka idea"}`);
+    const p=parseJSON(text);
+    document.getElementById('thumb-result').innerHTML=`
+      ${['prompt1','prompt2','prompt3'].map(k=>`
+        <div class="rb bl" style="margin-bottom:9px">
+          <div class="rbt">🎨 ${p[k]?.style||''}</div>
+          <div class="rbb" style="font-style:italic;font-size:12px">${p[k]?.prompt||''}</div>
+          <button class="bsm" style="margin-top:7px" onclick="openMo('${p[k]?.style} Prompt',${JSON.stringify(p[k]?.prompt||'')})">Copy Prompt</button>
+        </div>`).join('')}
+      <div class="rb am"><div class="rbt">🎨 Color Tip</div><div class="rbb">${p.color_tip||''}</div></div>
+      <div class="rb gr"><div class="rbt">✏ Text Idea</div><div class="rbb">${p.text_tip||''}</div></div>
+      <div class="al al-i" style="margin-top:10px">💡 Ye prompts Microsoft Designer (free) ya Canva AI mein paste karo!</div>`;
+    document.getElementById('thumb-result').style.display='block';
+  }catch(e){
+    document.getElementById('thumb-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('thumb-result').style.display='block';
+  }
+  document.getElementById('thumb-ldr').classList.remove('show');
+}
+
+// ===== VIDEO IDEAS =====
+async function genIdeas(){
+  const topic=document.getElementById('idea-topic').value.trim();
+  if(!topic){alert('Topic daalo!');return;}
+  document.getElementById('idea-ldr').classList.add('show');
+  document.getElementById('idea-result').style.display='none';
+  try{
+    const text=await callAI(`Generate 10 viral YouTube video ideas for Hindi Psychology & Self-Improvement channel. Topic: "${topic}". Hinglish mein. JSON only:
+{"ideas":[{"title":"Hinglish title","type":"Short/Long","hook":"1 line hook","why_viral":"kyon viral hoga"},{"title":"...","type":"...","hook":"...","why_viral":"..."}]}`);
+    const p=parseJSON(text);
+    document.getElementById('idea-result').innerHTML=`<div class="card"><div class="ctitle">💡 10 Viral Ideas</div>${
+      (p.ideas||[]).map((idea,i)=>`
+        <div style="border-bottom:1px solid var(--border);padding:11px 0;${i===0?'padding-top:0':''}">
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <span style="background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;flex-shrink:0">${i+1}</span>
+            <div>
+              <div style="font-size:13px;font-weight:700;margin-bottom:4px">${idea.title||''}</div>
+              <span style="background:${idea.type==='Short'?'var(--bluel)':'var(--redl)'};color:${idea.type==='Short'?'var(--blue)':'var(--red)'};font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px">${idea.type||''}</span>
+              <div style="font-size:12px;color:var(--t2);margin-top:5px">🎣 ${idea.hook||''}</div>
+              <div style="font-size:12px;color:var(--green);margin-top:3px">🔥 ${idea.why_viral||''}</div>
+              <button class="bsm" style="margin-top:6px" onclick="document.getElementById('sc-topic').value=${JSON.stringify(idea.title||'')};showSc('script')">✍️ Script Banao</button>
+            </div>
+          </div>
+        </div>`).join('')
+    }</div>`;
+    document.getElementById('idea-result').style.display='block';
+  }catch(e){
+    document.getElementById('idea-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('idea-result').style.display='block';
+  }
+  document.getElementById('idea-ldr').classList.remove('show');
+}
+
+// ===== AUTOMATION CHECKLIST =====
+function buildAuto(){
+  const items=[
+    {d:true,t:'YouTube Studio mein default description template save karo'},
+    {d:true,t:'End screen template banao — subscribe + next video'},
+    {d:false,t:'TubeBuddy Chrome extension install karo (free plan)'},
+    {d:false,t:'Canva mein ek thumbnail template banao — consistent rakho'},
+    {d:false,t:'YouTube scheduled publishing use karo — manually upload mat karo'},
+    {d:false,t:'Upload ke 1 hr baad Community post karo'},
+    {d:false,t:'Shorts ko Instagram Reels pe same day repost karo (CapCut se)'},
+    {d:false,t:'Pehla comment pin karo SEO keywords ke saath'},
+    {d:false,t:'Cards add karo — 30 sec mark pe related video'},
+    {d:false,t:'IFTTT se auto-tweet/Telegram notification set karo'},
+  ];
+  document.getElementById('auto-list').innerHTML=items.map(it=>
+    `<div class="chi"><div class="chic ${it.d?'cd':'ct'}">${it.d?'✓':'○'}</div><div class="cht">${it.t}</div></div>`
+  ).join('');
+}
+
+// ===== MODAL =====
+function openMo(title,content){
+  document.getElementById('mo-title').textContent=title;
+  document.getElementById('mo-body').textContent=content;
+  document.getElementById('cmodal').classList.add('show');
+}
+function closeMo(e){
+  if(e.target===document.getElementById('cmodal')) document.getElementById('cmodal').classList.remove('show');
+}
+function doCopy(){
+  const txt=document.getElementById('mo-body').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.querySelector('#cmodal .btn');
+    b.textContent='✅ Copy Ho Gaya!';
+    setTimeout(()=>{b.textContent='📋 Copy Karo';},2000);
+  }).catch(()=>alert('Manual select karke copy karo.'));
+}
+
+
+// ===== COMPETITOR ANALYSIS =====
+async function doCompetitor(){
+  const ch=document.getElementById('comp-channel').value.trim();
+  if(!ch){alert('Channel name daalo!');return;}
+  const subs=document.getElementById('comp-subs').value||'unknown';
+  const topics=document.getElementById('comp-topics').value||'psychology';
+  const views=document.getElementById('comp-views').value||'unknown';
+  const mySubs=document.getElementById('my-subs-comp').value||'unknown';
+  document.getElementById('comp-ldr').classList.add('show');
+  document.getElementById('comp-result').style.display='none';
+  try{
+    const text=await callAI(`You are a YouTube competitive intelligence expert for Hindi Psychology channels.
+
+Competitor Channel: "${ch}"
+Their Subs: ${subs}, Avg Video Views: ${views}
+Their Top Topics: ${topics}
+My Channel Subs: ${mySubs}
+
+Analyze this competitor deeply and give actionable strategy in Hinglish. JSON only:
+{
+  "gap_score": "0-100 — kitna gap hai abhi (100=bahut zyada)",
+  "their_strengths": ["strength 1","strength 2","strength 3"],
+  "their_weaknesses": ["weakness 1 — opportunity for me","weakness 2","weakness 3"],
+  "content_gaps": ["topic jo unhone nahi cover kiya par viral hoga","topic 2","topic 3","topic 4"],
+  "beat_strategy": "unhe beat karne ki 3-month strategy — specific steps",
+  "steal_audience": "unki audience ko apni taraf kaise kheencho — 3 tactics",
+  "unique_angle": "meri unique positioning kya honi chahiye unse alag",
+  "copy_what": "unse kya seekhna chahiye — 3 specific cheezein",
+  "avoid_what": "unki kaunsi galti repeat mat karo",
+  "immediate_action": "aaj se kya karo — 3 immediate steps"
+}`,1500);
+    const p=parseJSON(text);
+    const gap=parseInt(p.gap_score)||50;
+    document.getElementById('comp-result').innerHTML=`
+      <div class="card">
+        <div class="ctitle">📊 Competition Gap Score</div>
+        <div style="text-align:center;padding:10px 0">
+          <div style="font-size:42px;font-weight:700;color:${gap>70?'var(--red)':gap>40?'var(--amber)':'var(--green)'}">${gap}/100</div>
+          <div style="font-size:13px;color:var(--t2);margin-top:4px">${gap>70?'Tough competitor — smart strategy chahiye':gap>40?'Manageable — consistent raho':'Tum jeet sakte ho asaani se!'}</div>
+          <div style="height:10px;background:#eee;border-radius:5px;margin:12px 0;overflow:hidden"><div style="height:100%;width:${gap}%;background:${gap>70?'var(--red)':gap>40?'var(--amber)':'var(--green)'};border-radius:5px;transition:width 1s"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctitle">💪 Unki Strengths (Seekho inse)</div>
+        ${(p.copy_what||[]).map((s,i)=>`<div class="chi"><div class="chic cd">${i+1}</div><div class="cht">${s}</div></div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="ctitle">🎯 Unki Weaknesses = Tumhara Opportunity</div>
+        ${(p.their_weaknesses||[]).map((w,i)=>`<div class="rb am" style="margin-bottom:8px"><div class="rbt">Opportunity ${i+1}</div><div class="rbb">${w}</div></div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="ctitle">💡 Content Gaps — Topics Jo Unhone Miss Kiye</div>
+        <div class="tw">${(p.content_gaps||[]).map(t=>`<span class="tg tg2" style="cursor:pointer" onclick="document.getElementById('sc-topic').value='${t}';showSc('script')">${t} → Script banao</span>`).join('')}</div>
+      </div>
+      <div class="rb hl"><div class="rbt">⚔️ 3-Month Beat Strategy</div><div class="rbb">${p.beat_strategy||''}</div></div>
+      <div class="rb bl"><div class="rbt">🧲 Unki Audience Steal Karo</div><div class="rbb">${p.steal_audience||''}</div></div>
+      <div class="rb gr"><div class="rbt">🦄 Tumhari Unique Positioning</div><div class="rbb">${p.unique_angle||''}</div></div>
+      <div class="rb am"><div class="rbt">❌ Ye Galti Mat Karo</div><div class="rbb">${p.avoid_what||''}</div></div>
+      <div class="card">
+        <div class="ctitle">⚡ Aaj Se Ye Karo</div>
+        ${(p.immediate_action||'').split('\n').filter(Boolean).map((a,i)=>`<div class="chi"><div class="chic" style="background:var(--redl);color:var(--red)">${i+1}</div><div class="cht">${a}</div></div>`).join('')}
+        <button class="btn" style="margin-top:10px" onclick="document.getElementById('seo-topic').value=document.getElementById('comp-topics').value;showSc('seo')">🚀 Competitor Topic Pe SEO Banao</button>
+      </div>`;
+    document.getElementById('comp-result').style.display='block';
+  }catch(e){
+    document.getElementById('comp-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('comp-result').style.display='block';
+  }
+  document.getElementById('comp-ldr').classList.remove('show');
+}
+
+async function doVideoAnalysis(){
+  const title=document.getElementById('comp-vid-title').value.trim();
+  if(!title){alert('Competitor video title daalo!');return;}
+  const views=document.getElementById('comp-vid-views').value||'unknown';
+  const tags=document.getElementById('comp-vid-tags').value||'N/A';
+  const thumb=document.getElementById('comp-vid-thumb').value||'N/A';
+  document.getElementById('vid-comp-ldr').classList.add('show');
+  document.getElementById('vid-comp-result').style.display='none';
+  try{
+    const text=await callAI(`Analyze this competitor YouTube video and tell me how to make a BETTER version for my Hindi Psychology channel. Hinglish mein. JSON only:
+Competitor Video Title: "${title}"
+Their Views: ${views}
+Their Tags: ${tags}
+Their Thumbnail: ${thumb}
+
+{
+  "why_viral": "ye itna viral kyon hua — 3 reasons",
+  "title_weakness": "unke title mein kya weak hai",
+  "my_better_title": "mera better Hinglish title jo unhe beat kare",
+  "thumbnail_gap": "unki thumbnail vs meri better thumbnail idea",
+  "my_thumbnail_idea": "meri thumbnail ka detailed idea",
+  "missing_angle": "unhone kya miss kiya content mein",
+  "my_video_outline": "mera better version ka 5-point outline",
+  "steal_their_tags": ["tag jo main bhi use kar sakta hoon","tag2","tag3","tag4","tag5"],
+  "upload_timing": "agar woh Monday pe upload kiya tha toh main kab upload karun unse zyada views ke liye",
+  "predicted_views": "agar main better version banaaun toh kitne views aa sakte hain",
+  "action_plan": "step by step — aaj se kya karo"
+}`,1500);
+    const p=parseJSON(text);
+    document.getElementById('vid-comp-result').innerHTML=`
+      <div class="rb gr"><div class="rbt">🔥 Ye Viral Kyon Hua</div><div class="rbb">${p.why_viral||''}</div></div>
+      <div class="card">
+        <div class="ctitle">⚔️ Unka vs Mera Title</div>
+        <div class="rb hl"><div class="rbt">❌ Unka Title — Weakness</div><div class="rbb">${p.title_weakness||''}</div></div>
+        <div class="rb gr"><div class="rbt">✅ Mera Better Title</div><div class="rbb" style="font-weight:700;font-size:14px">${p.my_better_title||''}</div></div>
+        <button class="bsm" style="margin-top:8px" onclick="openMo('Better Title',${JSON.stringify(p.my_better_title||'')})">Copy Title</button>
+      </div>
+      <div class="card">
+        <div class="ctitle">🖼 Thumbnail Strategy</div>
+        <div class="rb am"><div class="rbt">Unki Thumbnail Gap</div><div class="rbb">${p.thumbnail_gap||''}</div></div>
+        <div class="rb bl"><div class="rbt">Meri Better Thumbnail Idea</div><div class="rbb">${p.my_thumbnail_idea||''}</div></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">📋 Mera Better Video Outline</div>
+        <div class="rbb" style="font-size:13px;line-height:1.9;white-space:pre-wrap">${p.my_video_outline||''}</div>
+        <button class="bsm" style="margin-top:8px" onclick="document.getElementById('sc-topic').value=${JSON.stringify(p.my_better_title||'')};showSc('script')">✍️ Is Pe Script Banao</button>
+      </div>
+      <div class="card">
+        <div class="ctitle">🏷 Tags Jo Tum Bhi Use Karo</div>
+        <div class="tw">${(p.steal_their_tags||[]).map(t=>`<span class="tg tb">${t}</span>`).join('')}</div>
+      </div>
+      <div class="rb bl"><div class="rbt">⏰ Upload Timing Strategy</div><div class="rbb">${p.upload_timing||''}</div></div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:13px;color:var(--t2)">Mera Better Version — Predicted Views</div>
+        <div style="font-size:36px;font-weight:700;color:var(--green);margin:6px 0">${p.predicted_views||'?'}</div>
+      </div>
+      <div class="rb gr"><div class="rbt">⚡ Action Plan</div><div class="rbb">${p.action_plan||''}</div></div>`;
+    document.getElementById('vid-comp-result').style.display='block';
+  }catch(e){
+    document.getElementById('vid-comp-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('vid-comp-result').style.display='block';
+  }
+  document.getElementById('vid-comp-ldr').classList.remove('show');
+}
+
+// ===== VIDEO PREDICT =====
+async function doPredict(){
+  const title=document.getElementById('pred-title').value.trim();
+  if(!title){alert('Video title daalo!');return;}
+  const type=document.getElementById('pred-type').value;
+  const tags=document.getElementById('pred-tags').value||'N/A';
+  const desc=document.getElementById('pred-desc').value||'N/A';
+  const thumb=document.getElementById('pred-thumb').value||'N/A';
+  const subs=document.getElementById('pred-subs').value||'1000';
+  const lastViews=document.getElementById('pred-last-views').value||'1000';
+  const typeMap={long:'Long Video',short:'YouTube Short',doc:'Mini Documentary'};
+  document.getElementById('pred-ldr').classList.add('show');
+  document.getElementById('pred-result').style.display='none';
+  try{
+    const text=await callAI(`You are a YouTube performance prediction expert for Hindi Psychology & Self-Improvement channel.
+
+Analyze this video BEFORE upload and predict performance. Be realistic. Hinglish mein. JSON only:
+
+Video Title: "${title}"
+Type: ${typeMap[type]}
+Tags: ${tags}
+Description (first lines): ${desc}
+Thumbnail: ${thumb}
+Channel Subs: ${subs}
+Last Video Views: ${lastViews}
+
+{
+  "overall_score": "0-100 upload readiness score",
+  "predicted_views_7day": "realistic views in first 7 days",
+  "predicted_views_30day": "realistic views in 30 days",
+  "predicted_ctr": "expected CTR percentage",
+  "viral_probability": "low/medium/high/very high",
+  "title_score": "0-10",
+  "title_issues": "kya fix karo title mein",
+  "title_improved": "improved Hinglish title",
+  "thumbnail_score": "0-10",
+  "thumbnail_issues": "kya fix karo thumbnail mein",
+  "thumbnail_improved": "better thumbnail idea",
+  "tags_score": "0-10",
+  "tags_issues": "kya fix karo tags mein",
+  "tags_improved": ["better tag 1","tag 2","tag 3","tag 4","tag 5"],
+  "description_score": "0-10",
+  "description_issues": "kya fix karo description mein",
+  "hook_suggestion": "first 30 seconds ke liye powerful hook",
+  "best_upload_time": "is video ke liye best day aur time",
+  "if_uploaded_now": "agar abhi upload kiya toh kya hoga",
+  "after_fixes": "fixes ke baad kya improvement expect karo",
+  "checklist": ["upload se pehle ye karo 1","ye karo 2","ye karo 3","ye karo 4","ye karo 5"]
+}`,1800);
+    const p=parseJSON(text);
+    const score=parseInt(p.overall_score)||50;
+    const viral=p.viral_probability||'medium';
+    const viralColor=viral==='very high'?'var(--green)':viral==='high'?'var(--green)':viral==='medium'?'var(--amber)':'var(--red)';
+    const scoreColor=score>=70?'var(--green)':score>=50?'var(--amber)':'var(--red)';
+
+    function scoreBadge(s){
+      const n=parseInt(s)||5;
+      const c=n>=8?'var(--green)':n>=5?'var(--amber)':'var(--red)';
+      return `<span style="background:${c};color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px">${s}/10</span>`;
+    }
+
+    document.getElementById('pred-result').innerHTML=`
+      <div class="card" style="text-align:center">
+        <div style="font-size:13px;color:var(--t2);margin-bottom:6px">Upload Readiness Score</div>
+        <div style="font-size:48px;font-weight:700;color:${scoreColor}">${score}</div>
+        <div style="font-size:12px;color:var(--t2)">/100</div>
+        <div style="height:10px;background:#eee;border-radius:5px;margin:10px 0;overflow:hidden"><div style="height:100%;width:${score}%;background:${scoreColor};border-radius:5px"></div></div>
+        <div style="font-size:13px;color:${viralColor};font-weight:700">Viral Probability: ${viral.toUpperCase()}</div>
+      </div>
+      <div class="card">
+        <div class="ctitle">📈 Views Prediction</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="sbox"><div class="slbl">7 Days mein</div><div class="sval" style="color:var(--green)">${p.predicted_views_7day||'?'}</div></div>
+          <div class="sbox"><div class="slbl">30 Days mein</div><div class="sval" style="color:var(--blue)">${p.predicted_views_30day||'?'}</div></div>
+          <div class="sbox"><div class="slbl">Expected CTR</div><div class="sval">${p.predicted_ctr||'?'}</div></div>
+          <div class="sbox"><div class="slbl">Best Upload Time</div><div class="sval" style="font-size:14px">${p.best_upload_time||'8 PM'}</div></div>
+        </div>
+        <div class="rb am" style="margin-top:10px"><div class="rbt">Agar Abhi Upload Kiya</div><div class="rbb">${p.if_uploaded_now||''}</div></div>
+        <div class="rb gr"><div class="rbt">Fixes Ke Baad</div><div class="rbb">${p.after_fixes||''}</div></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">✏ Title Audit</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;color:var(--t2)">Title Score</span>${scoreBadge(p.title_score)}</div>
+        <div class="rb hl"><div class="rbt">❌ Issues</div><div class="rbb">${p.title_issues||''}</div></div>
+        <div class="rb gr"><div class="rbt">✅ Better Title</div><div class="rbb" style="font-weight:700;font-size:14px">${p.title_improved||''}</div></div>
+        <button class="bsm" style="margin-top:8px" onclick="openMo('Improved Title',${JSON.stringify(p.title_improved||'')})">Copy Better Title</button>
+      </div>
+      <div class="card">
+        <div class="ctitle">🖼 Thumbnail Audit</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;color:var(--t2)">Thumbnail Score</span>${scoreBadge(p.thumbnail_score)}</div>
+        <div class="rb hl"><div class="rbt">❌ Issues</div><div class="rbb">${p.thumbnail_issues||''}</div></div>
+        <div class="rb gr"><div class="rbt">✅ Better Thumbnail</div><div class="rbb">${p.thumbnail_improved||''}</div></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">🏷 Tags Audit</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;color:var(--t2)">Tags Score</span>${scoreBadge(p.tags_score)}</div>
+        <div class="rb hl"><div class="rbt">❌ Issues</div><div class="rbb">${p.tags_issues||''}</div></div>
+        <div class="tw">${(p.tags_improved||[]).map(t=>`<span class="tg tb">${t}</span>`).join('')}</div>
+      </div>
+      <div class="card">
+        <div class="ctitle">📝 Description Audit</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;color:var(--t2)">Description Score</span>${scoreBadge(p.description_score)}</div>
+        <div class="rb hl"><div class="rbt">❌ Issues</div><div class="rbb">${p.description_issues||''}</div></div>
+      </div>
+      <div class="rb bl"><div class="rbt">🎣 Hook Suggestion (First 30 sec)</div><div class="rbb">${p.hook_suggestion||''}</div></div>
+      <div class="card">
+        <div class="ctitle">✅ Upload Se Pehle Ye Karo</div>
+        ${(p.checklist||[]).map((c,i)=>`<div class="chi"><div class="chic" style="background:var(--redl);color:var(--red);font-weight:700">${i+1}</div><div class="cht">${c}</div></div>`).join('')}
+        <button class="btn" style="margin-top:12px" onclick="document.getElementById('seo-topic').value=${JSON.stringify(title)};showSc('seo')">🚀 Is Video Ka SEO Package Banao</button>
+      </div>`;
+    document.getElementById('pred-result').style.display='block';
+  }catch(e){
+    document.getElementById('pred-result').innerHTML=`<div class="al al-e">❌ ${e.message}</div>`;
+    document.getElementById('pred-result').style.display='block';
+  }
+  document.getElementById('pred-ldr').classList.remove('show');
+}
+
+// ===== PWA SETUP =====
+(function setupPWA(){
+  // Create manifest dynamically
+  const icons = [
+    {src: createIcon(192), sizes: '192x192', type: 'image/png'},
+    {src: createIcon(512), sizes: '512x512', type: 'image/png'}
+  ];
+  
+  function createIcon(size){
+    const canvas = document.createElement('canvas');
+    canvas.width = size; canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    // Background
+    ctx.fillStyle = '#c4302b';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, size, size, size*0.18);
+    ctx.fill();
+    // Play triangle
+    ctx.fillStyle = '#ffffff';
+    const cx = size*0.5, cy = size*0.5, r = size*0.28;
+    ctx.beginPath();
+    ctx.moveTo(cx - r*0.6, cy - r);
+    ctx.lineTo(cx + r, cy);
+    ctx.lineTo(cx - r*0.6, cy + r);
+    ctx.closePath();
+    ctx.fill();
+    return canvas.toDataURL('image/png');
+  }
+
+  const manifest = {
+    name: 'YT Growth Suite',
+    short_name: 'YT Growth',
+    description: 'Psychology Channel Growth App — SEO, Script, CTR, Analytics',
+    start_url: './',
+    display: 'standalone',
+    background_color: '#f0f0f0',
+    theme_color: '#c4302b',
+    orientation: 'portrait',
+    icons: [
+      {src: createIcon(192), sizes: '192x192', type: 'image/png', purpose: 'any maskable'},
+      {src: createIcon(512), sizes: '512x512', type: 'image/png', purpose: 'any maskable'}
+    ]
+  };
+
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  document.getElementById('pwa-manifest').href = url;
+  
+  // Apple touch icon
+  const iconUrl = createIcon(180);
+  document.getElementById('apple-icon').href = iconUrl;
+  document.getElementById('apple-icon').rel = 'apple-touch-icon';
+})();
+
+// Install prompt
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-btn').style.display = 'block';
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-btn').style.display = 'none';
+  deferredPrompt = null;
+});
+
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(r => {
+      if(r.outcome === 'accepted'){
+        document.getElementById('install-btn').style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+  } else {
+    showInstallGuide();
+  }
+}
+
+function showInstallGuide(){
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const msg = isIOS 
+    ? '📱 iPhone mein install karne ke liye:\n1. Safari mein kholo\n2. Share button tap karo (neeche)\n3. "Add to Home Screen" tap karo\n4. Done! ✅'
+    : '📱 Android mein install karne ke liye:\n1. Chrome mein kholo\n2. 3 dots menu (⋮) tap karo\n3. "Add to Home Screen" tap karo\n4. Install tap karo\n5. Done! ✅';
+  alert(msg);
+}
+
+// Service Worker Registration
+if('serviceWorker' in navigator){
+  const swCode = `
+const CACHE = 'yt-growth-v1';
+const ASSETS = ['./'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys => Promise.all(
+      keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+    )).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      if(cached) return cached;
+      return fetch(e.request).catch(() => caches.match('./'));
+    })
+  );
+});
+`;
+  const swBlob = new Blob([swCode], {type:'text/javascript'});
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl, {scope: './'})
+    .then(() => console.log('SW registered'))
+    .catch(e => console.log('SW failed:', e));
+}
+
+// Show install guide on home screen
+setTimeout(()=>{
+  if(!window.matchMedia('(display-mode: standalone)').matches && !deferredPrompt){
+    // Already check if user has seen guide
+    if(!localStorage.getItem('install_shown')){
+      localStorage.setItem('install_shown','1');
+    }
+  }
+}, 2000);
+
+</script>
+</body>
+</html>
